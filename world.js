@@ -1,14 +1,12 @@
 {
 // ---------- Page content rendered from data ----------
 const people = [
-  ['Lead developer', 'Unreal Engine, C++ and the 3D world', ''],
-  ['Research lead', 'Interviews, surveys and the pilot study', '#2F5D6E'],
-  ['Design and story', 'Quests, characters and the look of the world', '#E2B65C'],
-  ['Web and AI', 'This website and the AI pipelines', '#6FA89A'],
-  ['Mentor', 'Teacher and project adviser', '#1E2B33'],
+  ['Allen', 'Engineer', 'Coding, the 3D world and the website'],
+  ['Jason', 'Voice and sound', 'Voice agent engineer, sound engineer and music designer'],
+  ['Victor', 'Mentor', 'Project adviser'],
 ];
-document.getElementById('people').innerHTML = people.map(([r, d, c]) =>
-  `<div class="person"><div class="avatar" style="background:${c}"></div><h3>${r}</h3><p>${d}</p><p class="blank">Name to add</p></div>`).join('');
+document.getElementById('people').innerHTML = people.map(([n, r, d]) =>
+  `<div class="person"><h3>${n}</h3><p class="role">${r}</p><p>${d}</p></div>`).join('');
 
 // ---------- Example stories ----------
 const stories = [

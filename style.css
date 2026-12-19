@@ -80,7 +80,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .soon{opacity:.45;cursor:not-allowed}
 .soon:hover{background:transparent;color:var(--ink)}
 
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:40px 32px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px 48px}
+.person h3{font-size:clamp(26px,3vw,36px);font-weight:300;margin:0 0 10px}
+.person p.role{color:var(--ink);font-size:16px;margin-bottom:4px}
 .person{border-top:1px solid var(--line);padding-top:20px}
 .avatar{width:56px;height:56px;border-radius:50%;margin-bottom:18px;background:var(--tint)!important;border:1px solid var(--line)}
 .person p{color:var(--soft);margin:0;font-size:15px}
