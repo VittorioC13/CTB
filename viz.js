@@ -214,7 +214,5 @@ const morpher = n => {
     });
   };
   requestAnimationFrame(loop);
-  const bars = [['Warmth toward people from the other region', '0–100 scale'], ['Comfort working with someone from another region', '1–5 scale'], ['Friends from other regions', 'Number']];
-  document.getElementById('bars').innerHTML = bars.map(([a, b]) => `<div class="bar"><h3>${a} <span class="small" style="margin:0">· ${b}</span></h3><div class="r"><span>Before</span><div class="t"><b></b></div></div><div class="r"><span>After</span><div class="t"><b></b></div></div></div>`).join('');
 }
 }

@@ -167,7 +167,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .phases p+p{padding-left:16px}
 .phases span{display:block;font:300 21px 'Inter Tight',sans-serif;color:var(--ink)}
 .phases p.on{border-top-color:var(--accent)}.phases p.on span{color:var(--accent)}
-.measure{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 56px;margin-top:64px;align-items:start}
+.measure{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:40px}
+.measure .soon{width:auto}
 .mhead p{color:var(--soft);font-size:14px}
 .bars{display:grid;gap:22px}
 .bar h3{font-size:15px;margin-bottom:10px}
