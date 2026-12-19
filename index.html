@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTB Project - Allen &amp; Jason</title>
+<meta name="claude:search" content="Website for My Little World, a student game project: an open 3D world where young people from different places build a shared town together, one object and one story at a time. Opens on a quiet, misty low-poly world with small figures walking a pale plaza and soft story lights to click, in a minimal, calm style. Sections cover why the project exists, how the game works, AI world models, prototype status, the pilot survey, the team and how to help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">My Little World</a>
+  <nav class="links">
+    <a href="#why">Why</a><a href="#how">How it works</a><a href="#world-model">World model</a><a href="#prototype">Prototype</a><a href="#survey">Survey</a><a href="#team">Team</a><a href="#support">Support</a>
+  </nav>
+</header>
+
+<section id="top" class="hero">
+  <canvas id="world" aria-label="A low-poly 3D world at dusk: small figures walk around a plaza with pavilions and a spiral tower, and glowing lights mark stories people have left."></canvas>
+  <div class="hud">
+    <h1>My Little World</h1>
+    <p>An open world that young people from different places build together, one object and one story at a time.</p>
+    <div class="cta">
+      <button id="walk" type="button">Walk in</button>
+      <a class="ghost" href="#why">Why we’re building it</a>
+    </div>
+  </div>
+  <p class="hint" id="hint">Click a glowing light to read a story · drag to look around</p>
+  <button id="fwd" class="fwd" type="button" aria-label="Hold to walk forward">Hold to walk</button>
+  <div class="story" id="story" hidden>
+    <button class="x" id="close" type="button" aria-label="Close story">×</button>
+    <p class="from" id="sfrom"></p>
+    <h3 id="sobj"></h3>
+    <p id="stext"></p>
+    <p class="note">Example story written by our team to show how the world will work.</p>
+  </div>
+</section>
+
+<section id="why" class="band">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Why this, why now</p>
+      <h2>In memory of Jacky Liang</h2>
+    </div>
+    <div class="prose">
+      <p>On the night before Thanksgiving 2026, Jacky Liang, a 42-year-old chef who had emigrated from China, was attacked by a group of young people on the platform of Fort Hamilton Parkway subway station in Brooklyn. He died nine days later. Minors have been charged, and some leaders have called for his death to be investigated as a hate crime.</p>
+      <p>Thousands marched in New York under the words “Justice for Jacky”, and rallies followed in cities across the United States.</p>
+      <p>The courts will decide what happened that night. Our team keeps coming back to one question: how do strangers learn to see each other as less than human, and how early can we help people unlearn it? We see the same pattern, on a smaller scale, in the jokes people at our own schools make about other regions and ethnic groups.</p>
+      <p class="src">Sources: <a href="https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally">NPR, 12 Dec 2026</a> · <a href="https://www.npr.org/2026/12/18/nx-s1-6081656/jacky-liang-funeral">NPR, 18 Dec 2026</a> · <a href="https://time.com/article/2026/12/08/jacky-liang-subway-killing-calls-for-harsh-punishment-trump-china-minors-crime-asian-violence/">TIME, 8 Dec 2026</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From a photo of home to a place in the world</h2>
+    <div class="stage">
+      <canvas id="morph" aria-label="Animation: soft points form a photo of a teapot, scatter into a cloud, rebuild as a 3D teapot, then sit on a plaza with its story."></canvas>
+      <div class="quote" id="quote" hidden><p class="from">From Kashgar · example</p><p>“My grandfather pours tea for every visitor before asking their name.”</p></div>
+    </div>
+    <div class="tabs" id="mtabs" role="tablist">
+      <button type="button" data-i="0"><span>Snap</span>A photo of something from home</button>
+      <button type="button" data-i="1"><span>Reconstruct</span>AI rebuilds it as 3D splats</button>
+      <button type="button" data-i="2"><span>Object</span>A 3D object you can walk around</button>
+      <button type="button" data-i="3"><span>Place and tell</span>Placed in the world, with your story</button>
+    </div>
+    <div class="conds">
+      <p class="cl">Designed around the four conditions under which contact reduces prejudice (Allport, 1954; Pettigrew and Tropp, 2006)</p>
+      <div class="cg">
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 19h28M10 29h28"/></svg><h3>Equal status</h3><p>No culture is the host. Everyone builds.</p></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/></svg><h3>Shared goals</h3><p>Quests reward the whole team.</p></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="10"/><circle cx="30" cy="24" r="10"/></svg><h3>Cooperation</h3><p>Each player holds half the answer.</p></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8l13 5v10c0 9-6 14-13 17-7-3-13-8-13-17V13z"/></svg><h3>Support</h3><p>Clear rules and real moderation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="world-model" class="band">
+  <div class="wrap">
+    <p class="kicker">The technology</p>
+    <h2>Describe a place. Watch it appear.</h2>
+    <div class="wm">
+      <div class="wmside">
+        <form id="pform" class="prompt"><input id="pin" type="text" autocomplete="off" placeholder="Describe a place from home…" aria-label="Describe a place"><button type="submit">Generate</button></form>
+        <div class="chips" id="chips">
+          <button type="button" data-k="alley">A noodle alley in Chengdu</button>
+          <button type="button" data-k="harbour">A harbour in Lagos</button>
+          <button type="button" data-k="snow">A snowy street in Harbin</button>
+        </div>
+        <p class="status" id="wstat">Ready</p>
+        <ol class="pipe">
+          <li><b>Words or photos</b><span>A player describes a place, or films it on a phone</span></li>
+          <li><b>World model</b><span>An AI that has learned how places look and behave imagines the scene</span></li>
+          <li><b>Gaussian splats</b><span>The scene becomes millions of soft 3D points, which run in real time in a browser</span></li>
+          <li><b>People check it</b><span>Reviewers from that community fix anything that looks wrong or stereotyped</span></li>
+        </ol>
+      </div>
+      <div class="stage tall"><canvas id="splat" aria-label="A 3D scene drawn with soft Gaussian splats that rearranges into the place you describe. Drag to rotate."></canvas><p class="drag">Drag to rotate</p></div>
+    </div>
+    <p class="note2">Concept demo: these scenes are built by simple code to show the idea. A real world model learns places from data, and that is our research stage.</p>
+  </div>
+</section>
+
+<section id="prototype" class="band">
+  <div class="wrap">
+    <p class="kicker">Prototype</p>
+    <h2>Where we are on the road</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section id="survey" class="band">
+  <div class="wrap">
+    <p class="kicker">Pilot study · 11–17 January 2027</p>
+    <h2>Help us find out if it works</h2>
+    <div class="pilot">
+      <div class="stage"><canvas id="pilotc" aria-label="Animation: two groups of students from different regions take a survey, pair up across groups to play, then take the survey again."></canvas>
+        <p class="lab l1">Region A</p><p class="lab l2">Region B</p>
+      </div>
+      <div class="phases" id="phases"><p><span>Before</span>Short survey</p><p><span>Play</span>45 minutes in mixed pairs</p><p><span>After</span>Same survey again</p></div>
+    </div>
+    <div class="measure">
+      <div class="mhead"><h3>What we will measure</h3><p>Results appear here after the pilot</p></div>
+      <div class="bars" id="bars"></div>
+      <ul class="facts"><li>Students aged 13–18</li><li>School and parental consent</li><li>Anonymous answers</li></ul>
+      <button class="soon" type="button" disabled>Survey opens 28 December</button>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="band">
+  <div class="wrap">
+    <p class="kicker">Team</p>
+    <h2>Who is building it</h2>
+    <div class="people" id="people"></div>
+    <p class="small">Names and photos will be added by the team.</p>
+  </div>
+</section>
+
+<section id="support" class="band">
+  <div class="wrap">
+    <p class="kicker">Support</p>
+    <h2>How you can help</h2>
+    <div class="asks">
+      <div><h3>Partner schools</h3><p>Classes in different regions who would like to join the pilot and future playtests.</p></div>
+      <div><h3>Cultural reviewers</h3><p>People who can check that places and stories from their community are shown accurately, and translators.</p></div>
+      <div><h3>Funding</h3><p>For server costs and the AI services that turn photos into 3D objects and generate worlds.</p></div>
+    </div>
+    <p class="contact">Contact: <span class="blank">team email to be added</span></p>
+    <p class="small">We are not raising money in Jacky Liang’s name. To support his family directly, please use his family’s own official fundraiser.</p>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p><b>How we use AI.</b> We use AI assistants to help write code and draft text, and AI models to generate 3D content. Every story, survey result and cultural detail is checked by people.</p>
+    <p class="small">My Little World · a high-school social-impact project · 2026</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="world.js"></script>
+<script src="viz.js"></script>
+</body>
+</html>
