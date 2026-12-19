@@ -59,16 +59,12 @@
   <div class="wrap">
     <p class="kicker">How it works</p>
     <h2>From a photo of home to a place in the world</h2>
-    <div class="stage">
-      <canvas id="morph" aria-label="Animation: soft points form a photo of a teapot, scatter into a cloud, rebuild as a 3D teapot, then sit on a plaza with its story."></canvas>
-      <div class="quote" id="quote" hidden><p class="from">From Kashgar · example</p><p>“My grandfather pours tea for every visitor before asking their name.”</p></div>
-    </div>
-    <div class="tabs" id="mtabs" role="tablist">
-      <button type="button" data-i="0"><span>Snap</span>A photo of something from home</button>
-      <button type="button" data-i="1"><span>Reconstruct</span>AI rebuilds it as 3D splats</button>
-      <button type="button" data-i="2"><span>Object</span>A 3D object you can walk around</button>
-      <button type="button" data-i="3"><span>Place and tell</span>Placed in the world, with your story</button>
-    </div>
+    <ol class="strip">
+      <li><canvas data-p="0" aria-hidden="true"></canvas><p class="n">1</p><h3>Snap</h3><p>Take a photo of something from home, like your grandfather&rsquo;s teapot.</p></li>
+      <li><canvas data-p="1" aria-hidden="true"></canvas><p class="n">2</p><h3>AI rebuilds it in 3D</h3><p>A world model turns the photo into thousands of soft 3D points, called Gaussian splats.</p></li>
+      <li><canvas data-p="2" aria-hidden="true"></canvas><p class="n">3</p><h3>Now it is an object</h3><p>A real 3D thing you can walk around, from every side.</p></li>
+      <li><canvas data-p="3" aria-hidden="true"></canvas><p class="n">4</p><h3>Share its story</h3><p>It joins the shared world. Players from other regions walk up and read: &ldquo;My grandfather pours tea for every visitor before asking their name.&rdquo;</p></li>
+    </ol>
     <div class="conds">
       <p class="cl">Designed around the four conditions under which contact reduces prejudice (Allport, 1954; Pettigrew and Tropp, 2006)</p>
       <div class="cg">

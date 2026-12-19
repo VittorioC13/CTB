@@ -193,3 +193,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
  .node .when{margin-top:0}
  .today{display:none}
 }
+
+/* how it works: four-panel strip */
+.strip{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.strip li{position:relative}
+.strip canvas{display:block;width:100%;aspect-ratio:1/1;border:1px solid var(--line);background:var(--tint)}
+.strip li+li::before{content:"\2192";position:absolute;left:-22px;top:calc(50% - 60px);color:var(--soft);font-size:16px}
+.strip .n{font-size:13px;color:var(--accent);margin:16px 0 4px}
+.strip h3{font:300 21px 'Inter Tight',sans-serif;margin:0 0 6px}
+.strip p{font-size:14px;color:var(--soft);line-height:1.5;margin:0}
+.strip .n{color:var(--accent)}
+@media(max-width:860px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}.strip li+li::before{display:none}}

@@ -101,7 +101,7 @@ const morpher = n => {
 
 // ---------- 1. How it works: photo -> splats -> object -> placed ----------
 {
-  const cv = document.getElementById('morph'), v = view(cv), N = 1500, NO = 950;
+  const N = 1500, NO = 950;
   const teapot = () => {
     const L = [];
     const shade = (x, y) => y > 0.25 || x < -0.3 ? 'accent2' : 'accent';
@@ -137,24 +137,26 @@ const morpher = n => {
     [[-0.7, 0.3, 'ink'], [0.75, -0.4, 'sage'], [-0.25, -0.8, 'accent2'], [0.9, 0.55, 'soft'], [-1.1, -0.3, 'sky']].forEach(([x, z, c]) => figure(E, x, z, -0.58, c, 1.1));
     stages.push(fill(L.concat(E), N));
   }
-  const M = morpher(N); M.go(stages[0], false, 0.01); M.step(1);
-  const tabs = [...document.querySelectorAll('#mtabs button')], quote = document.getElementById('quote');
-  let st = 0, timer = 0, hold = 0, ry = 0, rx = 0, t = 0;
-  const set = i => { st = i; M.go(stages[i], false, i === 1 ? 1.3 : 1.5); tabs.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); }); quote.hidden = i !== 3; timer = 0; };
-  tabs.forEach((b, i) => b.addEventListener('click', () => { set(i); hold = 10; }));
-  set(0);
-  let last = performance.now();
-  const loop = now => {
-    requestAnimationFrame(loop); const dt = Math.min((now - last) / 1000, 0.05); last = now;
-    if (!v.vis) return; t += dt;
-    if (!reduce) { if (hold > 0) hold -= dt; else if ((timer += dt) > 3.8) set((st + 1) % 4); }
-    M.step(reduce ? 1 : dt);
-    const spin = st !== 0 && !reduce;
-    if (spin) ry += dt * 0.45; else { const tg = Math.round(ry / (Math.PI * 2)) * Math.PI * 2; ry += (tg - ry) * Math.min(1, dt * 4); }
-    rx += ((st === 0 ? 0 : st === 3 ? 0.45 : 0.3) - rx) * Math.min(1, dt * 3);
-    draw(v, M.cur, ry, rx, st === 3 ? 1.05 : 0.95, 0.5, t);
-  };
-  requestAnimationFrame(loop);
+  // four panels, all playing at once
+  const ry0 = [0, 0, 0, 0];
+  document.querySelectorAll('.strip canvas').forEach(cv => {
+    const k = +cv.dataset.p, v = view(cv);
+    let P = stages[k], M = null, t = 0, cyc = 0, ry = 0.4, last = performance.now();
+    if (k === 1) { // noise gathering into the object, on a loop
+      M = morpher(N);
+      const restart = () => { for (let i = 0; i < N; i++) { M.cur.x[i] = gauss() * 1.3; M.cur.y[i] = gauss() * 0.9; M.cur.z[i] = gauss() * 1.3; M.cur.c[i] = CI(R() < 0.5 ? 'soft' : 'line'); M.cur.r[i] = 0.09; } M.go(stages[2], false, reduce ? 0.01 : 2.6); cyc = 0; };
+      restart(); P = M.cur; M.restart = restart;
+    }
+    const loop = now => {
+      requestAnimationFrame(loop); const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      if (!v.vis) return; t += dt;
+      if (M) { M.step(dt); if (M.t >= 1 && (cyc += dt) > 1.6 && !reduce) M.restart(); }
+      if (k > 0 && !reduce) ry += dt * 0.5;
+      const rx = k === 0 ? 0 : k === 3 ? 0.5 : 0.3;
+      draw(v, P, k === 0 ? 0 : ry, rx, k === 0 ? 0.82 : k === 3 ? 1.05 : 1.2, 0.5, t);
+    };
+    requestAnimationFrame(loop);
+  });
 }
 
 // ---------- 3. Prototype timeline ----------
