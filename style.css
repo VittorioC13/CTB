@@ -18,6 +18,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .links{display:flex;gap:26px}
 .links a{text-decoration:none;font-size:14px;color:var(--soft);white-space:nowrap;padding:8px 0}
 .links a:hover{color:var(--ink)}
+.links a.play{color:var(--accent);font-weight:500}
 
 .hero{position:relative;height:min(100svh,940px);min-height:560px;background:var(--bg);overflow:hidden}
 #world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -101,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
  .flow{grid-template-columns:minmax(0,1fr)}
  .flow div,.flow div+div{padding:22px 0;border-left:0}
  .flow div+div{border-top:1px solid var(--line)}
- .links{display:none}
+ .links a:not(.play){display:none}
  .story{top:auto;bottom:56px}
 }
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.pill{justify-self:start}}

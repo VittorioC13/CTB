@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="/play/"><title>Play My Little World</title>
+<meta name="claude:search" content="A first-person 3D browser game about racial discrimination and belonging. The player walks a grey plaza with a twisted tower and four halls, listens to four residents' stories, answers in their own words, and brings colour back. Players can also place objects in the world. Also: empathy game, anti-racism game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.1/build/index.module.js"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="3D world"></canvas>
+<div id="marks"></div><div id="cross"></div>
+<div id="hud" hidden>
+  <div id="goal"><b id="goalT">Four people are waiting to be heard</b><div id="pips"></div><small id="state"></small></div>
+  <nav><a href="/">Back to site</a><span id="who" hidden>Just you</span><button id="bWave" hidden>Wave <kbd>Q</kbd></button><button id="bMap">Travel <kbd>M</kbd></button><button id="bBuild">Create <kbd>B</kbd></button></nav>
+  <div id="prompt" hidden></div><div id="toast" role="status"></div>
+</div>
+<div id="stick" hidden><i></i></div><button id="act" hidden>Talk</button>
+<section id="start"><div>
+  <h1>My Little World</h1>
+  <p>Someone here has been told they don't belong. Walk in, listen, and decide what you say next. When people feel heard, the colour comes back.</p>
+  <input id="nick" type="hidden">
+  <button id="go" disabled>Loading the plaza…</button>
+  <p class="keys"><span><kbd>W A S D</kbd> walk</span><span><kbd>Mouse</kbd> look</span><span><kbd>Shift</kbd> run</span><span><kbd>Space</kbd> jump</span><span><kbd>E</kbd> talk</span></p>
+  <small><a href="/">Back to the project site</a><br>Plaza model by Allen. The residents and their stories are fictional.</small>
+</div></section>
+<section id="talk" class="sheet" hidden aria-label="Conversation">
+  <header><div><h2 id="tName"></h2><small id="tRole"></small></div><button class="x" data-close aria-label="Close">Close</button></header>
+  <div id="tLog"></div>
+  <div class="trust"><span>Trust</span><div><i id="tBar"></i></div><b id="tNum"></b></div>
+  <p id="tCoach"></p><div id="tPick"></div>
+  <form id="tForm" class="off"><input id="tIn" maxlength="300" autocomplete="off" placeholder="Or say it in your own words, in any language" aria-label="Your reply"><button>Say it</button></form>
+</section>
+<section id="build" class="sheet" hidden aria-label="Create an object">
+  <header><h2>Create something for this world</h2><button class="x" data-close>Close</button></header>
+  <p>Pick something that would make someone feel welcome, or describe it and the game builds the closest match.</p>
+  <div id="ideas"></div>
+  <form id="bForm"><input id="bIn" maxlength="200" autocomplete="off" placeholder="A long table where everyone brings a dish" aria-label="Describe an object"><button>Create it</button></form><p id="bMsg" role="status"></p>
+</section>
+<section id="map" class="sheet" hidden aria-label="Travel"><header><h2>Take the maglev</h2><button class="x" data-close>Close</button></header><div id="stops"></div></section>
+<section id="card" class="sheet" hidden aria-label="What you learned"><header><h2 id="cT"></h2></header><p id="cQ"></p><p id="cF"></p><div id="cL"></div><div class="row"><button data-close id="cGo">Keep walking</button><button id="cCopy" class="alt" hidden>Copy my words</button></div></section>
+<script type="module" src="game.js"></script></body></html>
